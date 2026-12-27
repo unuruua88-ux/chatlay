@@ -1057,7 +1057,7 @@ function App() {
           </div>
 
           <div className="login-footer">
-            <p>Үргэлжлүүлснээр та манай <a href="#">Үйлчилгээний нөхцөл</a> болон <a href="#">Нууцлалын бодлого</a>-г зөвшөөрч байна</p>
+            <p>Үргэлжлүүлснээр та манай <a href="/terms.html">Үйлчилгээний нөхцөл</a> болон <a href="/privacy.html">Нууцлалын бодлого</a>-г зөвшөөрч байна</p>
           </div>
 
           <div className="login-features">
@@ -1297,7 +1297,7 @@ function App() {
           <button className="theme-btn" onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : themeMode === 'light' ? 'oled' : 'dark')}>
             {themeMode === 'dark' ? <Icons.Moon /> : themeMode === 'oled' ? <Icons.Circle /> : <Icons.Sun />}
           </button>
-          <img src={getAvatar(profile?.avatar_url, user.email)} onClick={() => setPage('profile')} />
+          <img src={getAvatar(profile?.avatar_url, profile?.username)} onClick={() => setPage('profile')} />
           <button className="logout-btn" onClick={signOut}><Icons.Logout /></button>
         </div>
       </header>
@@ -1637,7 +1637,7 @@ function App() {
           {page === 'profile' && (
             <>
               <div className="profile-header">
-                <img src={getAvatar(profile?.avatar_url, user.email)} />
+                <img src={getAvatar(profile?.avatar_url, profile?.username)} />
                 {editMode ? (
                   <div className="profile-edit">
                     <input value={editName} onChange={e => setEditName(e.target.value)} placeholder="Нэр" />
